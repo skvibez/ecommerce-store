@@ -32,3 +32,7 @@ if (process.env.NODE_ENV === "production") {
 }
 // listen to the port
 app.listen(PORT);
+const csrf = require('csurf');
+const csrfProtection = csrf({ cookie: true });
+
+app.use(csrfProtection);
